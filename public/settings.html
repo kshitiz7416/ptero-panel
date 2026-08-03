@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Settings - Game Servers</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <h1>Settings</h1>
+                <a class="back-link" href="/">← Back</a>
+            </header>
+
+            <div id="banner" class="banner"></div>
+
+            <form id="settingsForm">
+                <div class="field">
+                    <label for="apiKey">Pterodactyl API Key</label>
+                    <input
+                        type="password"
+                        id="apiKey"
+                        placeholder="Leave blank to keep the current key"
+                    />
+                    <div class="hint" id="keyHint">
+                        // Checking current status...
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="pteroUrl">Pterodactyl Panel URL</label>
+                    <input
+                        type="text"
+                        id="pteroUrl"
+                        placeholder="http://192.168.1.13:8080"
+                    />
+                    <div class="hint">
+                        // Base URL only, no /api/... path. This is the address
+                        you use to log into your panel.
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="tree">Server Tree (JSON)</label>
+                    <textarea id="tree" spellcheck="false"></textarea>
+                    <div id="jsonStatus" class="json-status"></div>
+                    <span class="example-toggle" id="exampleToggle"
+                        >Show example structure</span
+                    >
+                    <pre class="example" id="exampleBlock">
+[
+  { "name": "Survival", "icon": "🏕️", "servers": [
+      { "id": "1", "name": "Valheim" }
+  ]},
+  { "name": "Modded", "icon": "🧩", "categories": [
+      { "name": "ARK Cluster", "icon": "🦖", "servers": [
+          { "id": "2", "name": "ARK Island" },
+          { "id": "3", "name": "ARK Center" }
+      ]}
+  ]}
+]</pre
+                    >
+                </div>
+
+                <button type="submit" class="btn-save" id="saveBtn">
+                    Save Settings
+                </button>
+            </form>
+        </div>
+
+        <script type="module" src="js/settings.js"></script>
+    </body>
+</html>

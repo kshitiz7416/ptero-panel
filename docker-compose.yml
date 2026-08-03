@@ -1,0 +1,9 @@
+services:
+  ptero-panel:
+    image: ghcr.io/nicolas-gatta/ptero-panel:latest
+    container_name: ptero-panel
+    volumes:
+      - /opt/ptero-panel/data:/ptero-panel/data
+    ports:
+      - "<PORT>:3000"
+    restart: unless-stopped
