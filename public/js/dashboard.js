@@ -1,5 +1,3 @@
-import { escapeHtml } from './utils.js';
-
 let TREE = [];
 let currentPath = [];
 let pollTimer = null;
