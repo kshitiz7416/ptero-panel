@@ -6,7 +6,7 @@
 [![npm](https://img.shields.io/badge/npm-bundled%20with%20Node.js-4fb0a5?logo=npm&logoColor=white)](https://www.npmjs.com/)
 [![License](https://img.shields.io/github/license/nicolas-gatta/ptero-panel?color=4fb0a5)](LICENSE)
 
-A self-hosted panel showing Pterodactyl server status/controls. It's a standalone web app - open `http://<host>:3000` directly in any browser.
+A self-hosted panel showing Pterodactyl server status/controls. It's a standalone web app that can be directly open in any browser.
 
 It can also be embedded into popular self-hosted dashboards such as [Homepage](https://gethomepage.dev), [Homarr](https://homarr.dev), [Dashy](https://dashy.to), [Heimdall](https://heimdall.site) or [Organizr](https://organizr.app) as well as any dashboard that supports embedding external pages via an iframe.
 
