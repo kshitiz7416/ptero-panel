@@ -1,4 +1,7 @@
-# Pterodactyl Panel
+<h1 align="center">
+  <img src="public/img/logo.png" alt="Pterodactyl Panel logo" width="48" align="absmiddle">
+  Pterodactyl Panel
+</h1>
 
 [![Build and publish](https://github.com/nicolas-gatta/ptero-panel/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/nicolas-gatta/ptero-panel/actions/workflows/docker-publish.yml)
 [![GHCR](https://img.shields.io/badge/Container-GHCR-2496ED?logo=docker)](https://github.com/nicolas-gatta/ptero-panel/pkgs/container/ptero-panel)
