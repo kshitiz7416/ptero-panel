@@ -37,7 +37,8 @@ import {
 import { getServerSummary, sendPowerAction, type ServerSummary } from "./api/pterodactyl";
 import { cpuData, navItems, networkData } from "./data";
 
-type PageKey = (typeof navItems)[number][0];\nlet activeConsoleSocket: WebSocket | null = null;
+type PageKey = (typeof navItems)[number][0];
+let activeConsoleSocket: WebSocket | null = null;
 
 const iconMap: Record<PageKey, React.ReactNode> = {
   overview: <LayoutDashboard size={15} />,
@@ -107,7 +108,8 @@ function ConsolePanel() {
         if (!response.ok) throw new Error("Console ticket request failed (" + response.status + ")");
         const ticket = await response.json();
         if (!ticket.socket || !ticket.token) throw new Error("TitanNode did not return a console connection ticket.");
-        socket = new WebSocket(ticket.socket);\n        activeConsoleSocket = socket;
+        socket = new WebSocket(ticket.socket);
+        activeConsoleSocket = socket;
         socket.onopen = () => socket?.send(JSON.stringify({ event: "auth", args: [ticket.token] }));
         socket.onmessage = event => {
           try {
@@ -283,7 +285,7 @@ export default function App() {
   }
 
   if (!server) {
-    return <div className="loading-screen"><div className="loader" /><span>Loading server...</span></div>;
+    return <div className="loading-screen"><div className="loader" /><span>{notice || "Loading WILDMC server..."}</span></div>;
   }
 
   return (
