@@ -126,7 +126,7 @@ async function handleApi(request: Request, env: Env) {
         memoryLimit: Number(limits.memory || 0) / 1024,
         disk: bytesToGb(r.resources?.disk_bytes),
         diskLimit: Number(limits.disk || 0) / 1024,
-        uptime: "Live",
+        uptime: "—",
       });
     }
     if (path === "/api/servers/power" && request.method === "POST") {
