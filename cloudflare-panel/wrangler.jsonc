@@ -3,6 +3,10 @@
   "name": "wildmc-control-panel",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-19",
+  "vars": {
+    "PANEL_URL": "https://panel.titannode.fun",
+    "SERVER_ID": "d07d9865"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
