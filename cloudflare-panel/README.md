@@ -1,24 +1,33 @@
 # WILDMC Control Panel — Cloudflare edition
 
-Independent React/Vite control panel for a Minecraft server hosted by TitanNode/Pterodactyl.
+Independent React/Vite control panel for the WILDMC Minecraft server hosted by TitanNode/Pterodactyl.
+
+## Repository layout
+
+This project lives in `cloudflare-panel/` on the `wildmc-cloudflare-panel` branch of the existing `kshitiz7416/ptero-panel` repository. The original root-level app is left untouched.
 
 ## Architecture
 
-- Vite + React frontend, served as static assets by Cloudflare Workers.
+- React + Vite frontend served as static assets by a Cloudflare Worker.
 - Worker API keeps the Pterodactyl Client API key server-side.
 - Signed, HttpOnly, Secure, SameSite=Strict admin session cookie.
-- TitanNode/Pterodactyl remains the actual server host; this project does not install anything on the panel host.
+- TitanNode/Pterodactyl remains the actual server host; nothing is installed on the TitanNode host.
 
-## Cloudflare setup
+## Cloudflare configuration
 
-Install dependencies and build:
+The non-secret variables are already set in `wrangler.jsonc`:
+
+- `PANEL_URL` = `https://panel.titannode.fun`
+- `SERVER_ID` = `d07d9865`
+
+From this directory, install dependencies and build:
 
 ```bash
 npm install
 npm run build
 ```
 
-Set Worker secrets (never put these in Vite variables or GitHub):
+Create these Worker secrets in Cloudflare (or with Wrangler). Never put them in GitHub or Vite variables:
 
 ```bash
 npx wrangler secret put PTERODACTYL_API_KEY
@@ -26,34 +35,40 @@ npx wrangler secret put ADMIN_PASSWORD
 npx wrangler secret put SESSION_SECRET
 ```
 
-Set non-secret variables in the Worker settings or with Wrangler:
+Use a dedicated Pterodactyl **Client API** key with only the required server read, power, console, file-list and backup permissions. Use a unique strong admin password. Generate a long random session secret (at least 32 random bytes), for example with `openssl rand -hex 32`.
 
-- `PANEL_URL` = `https://panel.titannode.fun`
-- `SERVER_ID` = your Pterodactyl server identifier
-
-Generate a long random SESSION_SECRET (at least 32 random bytes). Use a unique strong ADMIN_PASSWORD.
-
-Deploy:
+Deploy manually:
 
 ```bash
 npm run deploy
 ```
 
-## Current implementation status
+For Git-connected Cloudflare Workers Builds, connect this GitHub repository and select branch `wildmc-cloudflare-panel`, set the root directory to `cloudflare-panel`, build command to `npm run build`, and deploy command to `npx wrangler deploy`. Add the three secrets in the Worker settings before testing login.
+
+## Implemented in this first build
 
 - Admin password login and signed session cookie.
-- Server details/resource summary from Pterodactyl Client API.
+- Server details and live resource summary from the Pterodactyl Client API.
 - Start, stop and restart API actions.
-- Authenticated console WebSocket-ticket endpoint.
-- File listing endpoint.
+- Console WebSocket ticket endpoint and browser-side console connection.
+- Authenticated file-list endpoint.
 - Backup listing and backup creation endpoints.
-- Static React/Vite frontend scaffold based on Nova.
+- Nova React/Vite dashboard shell and responsive dark theme, rebranded as WILDMC.
 
-The upstream Nova UI still contains demo/placeholder areas (including its sample console component). Do not treat those as live controls until each page is wired to the API. Player counts require a Minecraft-side integration such as a supported plugin or query endpoint; Pterodactyl's generic resource endpoint does not supply player counts.
+## Not implemented yet
 
-## Security
+- File upload, edit, rename, delete and download UI/actions.
+- Backup restore/delete UI/actions.
+- Databases, schedules, allocations and user-management pages.
+- Minecraft player list/kick/ban integration. Generic Pterodactyl resource data does not provide player counts; this needs a Minecraft plugin/query integration.
+- JARVIS assistant and its permission/confirmation workflow.
+- Rate limiting and optional persistent audit logging.
 
-- Never commit API keys, passwords, session secrets, or console tokens.
-- Keep the repository private if you add operational details.
-- Use a dedicated Pterodactyl Client API key with only the permissions needed.
-- Do not expose destructive operations to JARVIS without explicit confirmation and server-side authorization.
+The Nova upstream has placeholder pages. Do not treat those pages as live controls until they are connected to their corresponding authenticated API routes. The overview's network/uptime chart is still presentation/demo data, not live telemetry.
+
+## Security notes
+
+- Never commit API keys, passwords, session secrets or console tokens.
+- Do not expose Pterodactyl API credentials in `VITE_*` variables or browser JavaScript.
+- Keep the repository private if you later add operational details.
+- Destructive actions and any future AI-triggered commands must require explicit confirmation and server-side authorization.
