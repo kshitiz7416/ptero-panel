@@ -16,6 +16,14 @@ function json(data: unknown, status = 200, headers: HeadersInit = {}) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
   });
 }
+function safeEqual(a: string, b: string) {
+  const left = new TextEncoder().encode(a);
+  const right = new TextEncoder().encode(b);
+  let diff = left.length ^ right.length;
+  const length = Math.max(left.length, right.length);
+  for (let i = 0; i < length; i++) diff |= (left[i] || 0) ^ (right[i] || 0);
+  return diff === 0;
+}
 function b64url(bytes: Uint8Array) {
   let s = "";
   for (const b of bytes) s += String.fromCharCode(b);
@@ -39,7 +47,7 @@ async function validSession(request: Request, env: Env) {
   if (!match) return false;
   const token = match.slice(COOKIE.length + 1);
   const [payload, signature] = token.split(".");
-  if (!payload || !signature || signature !== await sign(payload, env.SESSION_SECRET)) return false;
+  if (!payload || !signature || !safeEqual(signature, await sign(payload, env.SESSION_SECRET))) return false;
   try {
     const data = JSON.parse(new TextDecoder().decode(fromB64url(payload)));
     return Number(data.exp) > Math.floor(Date.now() / 1000);
@@ -80,7 +88,7 @@ async function handleApi(request: Request, env: Env) {
   if (path === "/api/login" && request.method === "POST") {
     if (!sameOrigin(request)) return json({ error: "Invalid origin." }, 403);
     const body = await request.json().catch(() => ({})) as { password?: string };
-    if (!body.password || body.password !== env.ADMIN_PASSWORD) return json({ error: "Incorrect password." }, 401);
+    if (!body.password || !safeEqual(body.password, env.ADMIN_PASSWORD)) return json({ error: "Incorrect password." }, 401);
     const token = await issueSession(env);
     return json({ ok: true }, 200, { "set-cookie": cookie(token, SESSION_SECONDS) });
   }
